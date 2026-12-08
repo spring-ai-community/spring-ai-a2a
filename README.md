@@ -6,11 +6,14 @@
 [![Maven Central](https://img.shields.io/maven-central/v/org.springaicommunity/spring-ai-a2a-server-autoconfigure.svg?label=Maven%20Central)](https://central.sonatype.com/artifact/org.springaicommunity/spring-ai-a2a-server-autoconfigure)
 [![Java Version](https://img.shields.io/badge/Java-17%2B-orange)](https://www.oracle.com/java/technologies/javase/jdk17-archive-downloads.html)
 
-Spring Boot integration for building AI agent servers using the [A2A Protocol](https://a2a-protocol.org/).
+
+> [!NOTE]
+> This project exposes Spring AI's `ChatClient` as an A2A server.
+> For A2A built into an agent framework, please refer to [Spring AI Agent](https://github.com/spring-projects-experimental/spring-ai-agent) which provides native integration to A2A client/server. 
 
 ## Overview
 
-Spring AI A2A provides **server-side** support for exposing Spring AI agents via the A2A protocol. Add the dependency, provide `ChatClient`, `AgentCard`, and `AgentExecutor` beans, and your agent is automatically exposed.
+Spring AI A2A provides **server-side** support for exposing Spring AI ChatClient based agents via the A2A protocol. Add the dependency, provide `ChatClient`, `AgentCard`, and `AgentExecutor` beans, and your agent is automatically exposed.
 
 **Key Features**: A2A Protocol Server • Spring AI ChatClient Integration • Full `@Tool` Support • Auto-Configuration
 
