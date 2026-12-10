@@ -25,7 +25,7 @@ Spring AI A2A provides **server-side** support for exposing Spring AI ChatClient
 <dependency>
     <groupId>org.springaicommunity</groupId>
     <artifactId>spring-ai-a2a-server-autoconfigure</artifactId>
-    <version>0.3.0</version>
+    <version>0.4.0</version>
 </dependency>
 
 <dependency>
@@ -46,19 +46,18 @@ public class WeatherAgentApplication {
 
     @Bean
     public AgentCard agentCard(@Value("${server.port:8080}") int port) {
-        return new AgentCard.Builder()
+        return AgentCard.builder()
             .name("Weather Agent")
             .description("Provides weather forecasts")
-            .url("http://localhost:" + port + "/a2a/")
+            .supportedInterfaces(List.of(new AgentInterface("JSONRPC", "http://localhost:" + port + "/a2a/")))
             .version("1.0.0")
-            .capabilities(new AgentCapabilities.Builder().streaming(false).build())
+            .capabilities(AgentCapabilities.builder().streaming(false).build())
             .defaultInputModes(List.of("text"))
             .defaultOutputModes(List.of("text"))
-            .skills(List.of(new AgentSkill.Builder()
+            .skills(List.of(AgentSkill.builder()
                 .id("weather_search").name("Weather Search")
                 .description("Provides current weather and forecasts")
                 .tags(List.of("weather")).build()))
-            .protocolVersion("0.3.0")
             .build();
     }
 
@@ -268,7 +267,7 @@ cd spring-ai-a2a-examples/airbnb-planner/weather-agent && mvn spring-boot:run
 
 ## Requirements
 
-Java 17+ • Maven 3.8+ • Spring Boot 4.0+ • Spring AI 2.0.0-M2+ • A2A SDK 0.3.3.Final
+Java 17+ • Maven 3.8+ • Spring Boot 4.1+ • Spring AI 2.0.1+ • A2A Java SDK 1.4.0.Final
 
 ## Troubleshooting
 
